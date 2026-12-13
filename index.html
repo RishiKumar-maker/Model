@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Character Playground</title>
+<script type="importmap">
+{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<style>
+ html,body{margin:0;height:100%;overflow:hidden;font:14px system-ui,sans-serif;color:#fff;
+  background:radial-gradient(circle at 50% 35%,#5b6b8c,#232a3d 75%)}
+ canvas{position:fixed;inset:0;display:block}
+ .bar{position:fixed;left:0;right:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px}
+ #chars{top:calc(12px + env(safe-area-inset-top))}
+ #emotes{bottom:calc(14px + env(safe-area-inset-bottom))}
+ button{font:inherit;color:#fff;background:#ffffff26;border:1px solid #ffffff40;border-radius:999px;
+  padding:9px 16px;backdrop-filter:blur(8px);cursor:pointer}
+ button.on{background:#ffffff59}
+ #msg,#hint{position:fixed;left:0;right:0;text-align:center;pointer-events:none;padding:0 16px}
+ #msg{top:50%}
+ #hint{bottom:calc(70px + env(safe-area-inset-bottom));opacity:.8;animation:f 1s 8s forwards}
+ @keyframes f{to{opacity:0}}
+</style>
+</head>
+<body>
+<div id="chars" class="bar"></div>
+<div id="msg"></div>
+<div id="hint">Tap to poke · drag the character to pet · hold to lift · double-tap for a special · drag background to orbit</div>
+<div id="emotes" class="bar">
+ <button data-e="special">✨ Special</button><button data-e="hop">Hop</button>
+ <button data-e="wiggle">Wiggle</button><button data-e="sleep">Sleep</button>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
