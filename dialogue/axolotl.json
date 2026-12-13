@@ -1,0 +1,15 @@
+{
+  "voice": {"pitch": 1.7, "rate": 1.1},
+  "lines": {
+    "greet": ["Hi hi! I'm so happy you're here!", "You came back! Yay!"],
+    "talk": ["Did you know axolotls can regrow their legs? Pretty cool, right?", "I love your hoodie. Oh wait, that's mine.", "Let's go on an adventure!"],
+    "pat": ["Hehe, that feels nice!", "More head pats please!"],
+    "poke": ["Boop! Hey, that tickles!", "Oof! Okay, okay!"],
+    "flick": ["My tail! Careful!", "Wiggle wiggle!"],
+    "special": ["Wheee!", "Watch this!"],
+    "hop": ["Boing!", "Up we go!"],
+    "wiggle": ["Wiggle time!", "Shake shake shake!"],
+    "idle": ["La la la...", "Is anyone there?", "I'm just chilling."],
+    "wake": ["Mmm... oh! You're back!", "I wasn't sleeping. Okay, maybe a little."]
+  }
+}

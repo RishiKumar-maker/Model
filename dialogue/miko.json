@@ -1,0 +1,15 @@
+{
+  "voice": {"pitch": 1.15, "rate": 0.92},
+  "lines": {
+    "greet": ["Oh... hello.", "You found me."],
+    "talk": ["The shrine is quiet tonight.", "Do you hear that? No... never mind.", "Stay a while, if you like."],
+    "pat": ["Oh... that's... nice.", "You're gentle."],
+    "poke": ["Ah! Please don't startle me.", "Eep..."],
+    "flick": ["My hair...", "Careful with the ribbons."],
+    "special": ["Thank you for visiting.", "With respect."],
+    "hop": ["Oh!", "Hm?"],
+    "wiggle": ["The wind is playing again.", "..."],
+    "idle": ["...", "The lanterns are flickering.", "Hm."],
+    "wake": ["Mm... I must have drifted off.", "You're still here."]
+  }
+}
