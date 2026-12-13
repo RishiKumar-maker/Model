@@ -16,21 +16,31 @@
  .bar{position:fixed;left:0;right:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px}
  #chars{top:calc(12px + env(safe-area-inset-top))}
  #emotes{bottom:calc(14px + env(safe-area-inset-bottom))}
+ #bgs{bottom:calc(66px + env(safe-area-inset-bottom));display:none}
+ #bgs.open{display:flex}
+ #tools{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px}
  button{font:inherit;color:#fff;background:#ffffff26;border:1px solid #ffffff40;border-radius:999px;
   padding:9px 16px;backdrop-filter:blur(8px);cursor:pointer}
+ #tools button{padding:9px 12px}
  button.on{background:#ffffff59}
  #msg,#hint{position:fixed;left:0;right:0;text-align:center;pointer-events:none;padding:0 16px}
  #msg{top:50%}
- #hint{bottom:calc(70px + env(safe-area-inset-bottom));opacity:.8;animation:f 1s 8s forwards}
+ #hint{bottom:calc(110px + env(safe-area-inset-bottom));opacity:.8;animation:f 1s 8s forwards}
  @keyframes f{to{opacity:0}}
+ #bubble{position:fixed;left:50%;top:calc(62px + env(safe-area-inset-top));transform:translateX(-50%);max-width:min(80%,420px);
+  background:#000a;padding:10px 16px;border-radius:16px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
+ #bubble.on{opacity:1}
 </style>
 </head>
 <body>
 <div id="chars" class="bar"></div>
+<div id="tools"><button id="mute" title="Voice on/off">🔊</button><button id="bgbtn" title="Background" style="display:none">🖼</button></div>
+<div id="bubble"></div>
 <div id="msg"></div>
 <div id="hint">Tap to poke · drag the character to pet · hold to lift · double-tap for a special · drag background to orbit</div>
+<div id="bgs" class="bar"></div>
 <div id="emotes" class="bar">
- <button data-e="special">✨ Special</button><button data-e="hop">Hop</button>
+ <button data-e="talk">💬 Talk</button><button data-e="special">✨ Special</button><button data-e="hop">Hop</button>
  <button data-e="wiggle">Wiggle</button><button data-e="sleep">Sleep</button>
 </div>
 <script type="module" src="main.js"></script>
