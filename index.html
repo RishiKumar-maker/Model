@@ -3,46 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Character Playground</title>
+<title>Axolotl</title>
 <script type="importmap">
 {"imports":{
  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+ "@elevenlabs/client":"https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.38.0/+esm",
  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <style>
  html,body{margin:0;height:100%;overflow:hidden;font:14px system-ui,sans-serif;color:#fff;
   background:radial-gradient(circle at 50% 35%,#5b6b8c,#232a3d 75%)}
- canvas{position:fixed;inset:0;display:block}
- .bar{position:fixed;left:0;right:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px}
- #chars{top:calc(12px + env(safe-area-inset-top))}
- #emotes{bottom:calc(14px + env(safe-area-inset-bottom))}
- #bgs{bottom:calc(66px + env(safe-area-inset-bottom));display:none}
- #bgs.open{display:flex}
- #tools{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px}
- button{font:inherit;color:#fff;background:#ffffff26;border:1px solid #ffffff40;border-radius:999px;
-  padding:9px 16px;backdrop-filter:blur(8px);cursor:pointer}
- #tools button{padding:9px 12px}
+ canvas{position:fixed;inset:0;display:block;touch-action:none}
+ button{font:inherit;color:#fff;background:#ffffff26;border:1px solid #ffffff40;border-radius:999px;padding:9px 12px;backdrop-filter:blur(8px);cursor:pointer}
  button.on{background:#ffffff59}
+ #tools{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px}
+ #mic{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));width:68px;height:68px;padding:0;font-size:28px}
+ #mic.live{background:#e5484d99;animation:p 1.4s infinite}
+ @keyframes p{0%{box-shadow:0 0 0 0 #e5484d88}100%{box-shadow:0 0 0 22px #e5484d00}}
+ #bgs{position:fixed;left:0;right:0;bottom:calc(104px + env(safe-area-inset-bottom));display:none;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px}
+ #bgs.open{display:flex}
+ #vp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));width:min(86%,340px);
+  background:#000b;padding:12px 16px;border-radius:16px;display:none}
+ #vp.open{display:block} #vp label{display:block;margin-bottom:8px} #vp select,#vp input{display:block;width:100%;margin-top:4px;box-sizing:border-box}
  #msg,#hint{position:fixed;left:0;right:0;text-align:center;pointer-events:none;padding:0 16px}
  #msg{top:50%}
- #hint{bottom:calc(110px + env(safe-area-inset-bottom));opacity:.8;animation:f 1s 8s forwards}
+ #hint{bottom:calc(100px + env(safe-area-inset-bottom));opacity:.75;animation:f 1s 9s forwards}
  @keyframes f{to{opacity:0}}
- #bubble{position:fixed;left:50%;top:calc(62px + env(safe-area-inset-top));transform:translateX(-50%);max-width:min(80%,420px);
+ #bubble{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);max-width:min(72%,420px);
   background:#000a;padding:10px 16px;border-radius:16px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
  #bubble.on{opacity:1}
 </style>
 </head>
 <body>
-<div id="chars" class="bar"></div>
-<div id="tools"><button id="mute" title="Voice on/off">🔊</button><button id="bgbtn" title="Background" style="display:none">🖼</button></div>
-<div id="bubble"></div>
-<div id="msg"></div>
-<div id="hint">Tap to poke · drag the character to pet · hold to lift · double-tap for a special · drag background to orbit</div>
-<div id="bgs" class="bar"></div>
-<div id="emotes" class="bar">
- <button data-e="talk">💬 Talk</button><button data-e="special">✨ Special</button><button data-e="hop">Hop</button>
- <button data-e="wiggle">Wiggle</button><button data-e="sleep">Sleep</button>
-</div>
+<div id="tools"><button id="mute" title="Mute">🔊</button><button id="vbtn" title="Voice settings">🎚</button><button id="bgbtn" title="Background" style="display:none">🖼</button></div>
+<div id="bubble"></div><div id="msg"></div>
+<div id="hint">Swipe to turn it around · tap to play · hold to pick it up · tap 🎙 to talk</div>
+<div id="bgs"></div>
+<div id="vp"><label>Voice<select id="vsel"></select></label><label>Speed<input id="vspd" type="range" min=".7" max="1.2" step=".05"></label>
+<label>Steadiness<input id="vstb" type="range" min="0" max="1" step=".05"></label><button id="vreset">Reset voice</button></div>
+<button id="mic" title="Talk">🎙</button>
 <script type="module" src="main.js"></script>
 </body>
 </html>

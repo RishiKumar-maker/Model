@@ -1,33 +1,26 @@
-# Character Playground
+# Axolotl (living desk pet)
 
-Static Three.js app, no build step (Three.js loads from jsDelivr, pinned to 0.170.0).
+Static Three.js app, no build step. Models/agent are configured in `voice.json`; Three.js and the ElevenLabs SDK load from jsDelivr (pinned).
 
-## Run locally
-    python3 -m http.server 8000   # then open http://localhost:8000
-(Opening index.html via file:// will not load the models.)
+## Run / deploy
+    python3 -m http.server 8000   # http://localhost:8000  (file:// will not load the model)
+Push to GitHub, then Settings > Pages > Deploy from branch > `main` / root. Mic needs HTTPS (GitHub Pages is) or localhost.
 
-## Deploy to GitHub Pages
-Push this folder to a repo, then Settings > Pages > Deploy from branch > `main` / `(root)`.
+## Using it
+- Swipe: turn the axolotl around (it spins with inertia, then turns back to face you; spin it fast for a "whee").
+- Tap: head = pat, belly = poke, tail = flick. Double-tap = spin-hop. Hold = pick it up. Poke it too much and it gets grumpy.
+- 🎙: talk with it. 🎚: voice, speed, steadiness. 🔊: mute. 🖼: backgrounds from `backgrounds/`.
 
-## Controls
-- Tap: react by zone (head = pat, body = poke, tail/hair/hem = flick)
-- Drag on character: pet | Hold: lift, release to drop | Double-tap: special
-- Drag background: orbit, pinch: zoom, double-tap background: reset camera
-- Idle ~6s: idle variants, ~30s: falls asleep (any touch wakes)
+## The mind (main.js, class Mind)
+Energy and social needs drift over time; moods (happy, excited, curious, shy, sad, sleepy, surprised, grumpy, proud) change the body
+(breathing, sway, posture, eyelids). It glances around, hops, wags, yawns, gets lonely and calls out, falls asleep (faster at night),
+and wakes when touched. It remembers visits and time away (localStorage) and greets you accordingly.
+When you chat, the agent receives its mood, energy, time of day, visits and touches as context, and drives the body through the
+`express` tool (emotion + action). Mouth opens with the agent's voice loudness; eyes blink; it nods while you talk.
 
-## Tuning
-Everything per character lives in `CHARS` at the top of `main.js`:
-sway region (`weight`), tap zones (`zone`), reactions (`react`), pivot, float, breathing, look-at.
-To add a character: drop a .glb in `models/` and add an entry.
-
-## Talking (dialogue/)
-Each character reads `dialogue/<name>.json` through the GitHub API (falls back to the bundled copy). Edit the lines on GitHub and refresh.
-Keys: greet, talk, pat, poke, flick, special, hop, wiggle, idle, wake. Optional `voice`: pitch, rate, lang, name.
-Speech uses the browser's built-in text-to-speech; the speaker button mutes it (subtitles still show).
-
-## Backgrounds (backgrounds/)
-Upload images to `backgrounds/` on GitHub; the picture button lists them via the GitHub API.
-
-## GitHub API notes
-On GitHub Pages the owner/repo are detected from the URL. For local testing use `?owner=YOU&repo=REPO` (optionally `&ref=branch`).
-Unauthenticated limit is 60 requests/hour per visitor; results are cached for 2 minutes.
+## Customise
+- Ambient thought bubbles: `dialogue/axolotl.json` (read via the GitHub API, edit on GitHub).
+- Personality/brain: the agent's prompt on elevenlabs.io (Agents). Voices: add `{name,id}` to `voices` in `voice.json`.
+- Emotion table `EMO`, reactions `REACT`, mouth/eye shapes (`CX`, `EYES`, jaw constants in `Pet`) are at the top of `main.js`.
+- The agent id is public. Limits set: 5 min/chat, 3 at once, 200 chats/day, voice not recorded. In ElevenLabs > Agent > Security,
+  add your github.io hostname to the allowlist.

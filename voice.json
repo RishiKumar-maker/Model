@@ -1,0 +1,10 @@
+{
+  "voices": [
+    {"name": "Jessica (playful)", "id": "cgSgspJ2msm6clMCkdW9"},
+    {"name": "Mahnoor (calm)", "id": "pOoQNu44RWmtVqNZTkK9"},
+    {"name": "Nya (warm)", "id": "himC1tMkC8kwMzzibjH2"}
+  ],
+  "characters": {
+    "axolotl": {"agentId": "agent_8501m9r4qtvffqtar0zw5ybzwkze", "voiceId": "cgSgspJ2msm6clMCkdW9"}
+  }
+}
