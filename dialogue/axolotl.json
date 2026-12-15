@@ -1,15 +1,14 @@
 {
-  "voice": {"pitch": 1.7, "rate": 1.1},
   "lines": {
-    "greet": ["Hi hi! I'm so happy you're here!", "You came back! Yay!"],
-    "talk": ["Did you know axolotls can regrow their legs? Pretty cool, right?", "I love your hoodie. Oh wait, that's mine.", "Let's go on an adventure!"],
-    "pat": ["Hehe, that feels nice!", "More head pats please!"],
-    "poke": ["Boop! Hey, that tickles!", "Oof! Okay, okay!"],
+    "pat": ["Hehe, that feels nice!", "More head pats please!", "Mmm, cozy."],
+    "poke": ["Boop! That tickles!", "Oof! Okay, okay!", "Hey!"],
     "flick": ["My tail! Careful!", "Wiggle wiggle!"],
-    "special": ["Wheee!", "Watch this!"],
-    "hop": ["Boing!", "Up we go!"],
-    "wiggle": ["Wiggle time!", "Shake shake shake!"],
-    "idle": ["La la la...", "Is anyone there?", "I'm just chilling."],
-    "wake": ["Mmm... oh! You're back!", "I wasn't sleeping. Okay, maybe a little."]
+    "annoyed": ["Stop poking me!", "Hmph. I'm not talking to you for a minute.", "Okay, that's enough!"],
+    "hold": ["Whoa, I'm flying!", "Put me down gently, please!"],
+    "whee": ["Wheeeee!", "Again, again!"],
+    "lonely": ["Hey... are you still there?", "Play with me?", "It's so quiet..."],
+    "yawn": ["Haaaah... sleepy.", "I could use a nap."],
+    "idle": ["La la la...", "I wonder what's for dinner.", "Do snails count as snacks?", "Just chilling."],
+    "wake": ["Mm... oh! You're back!", "I wasn't sleeping. Okay, maybe a little."]
   }
 }
